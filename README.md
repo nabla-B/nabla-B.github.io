@@ -24,6 +24,10 @@ Do not edit those by hand.
 - Logo: `assets/img/logo.svg` (word-picture mark, from `NablaB_logo.ai`). Never invert, rotate or put on coloured background.
 - Manual: `assets/nablaB-corporate-design.pdf` (internal; not linked from the site).
 
+## Rate card
+
+`assets/nabla-b-rate-card.pdf` is the release PDF from `nabla-B/onepager_rate-card`. It is linked from the contact pages only, with `rel="nofollow"`, and `robots.txt` disallows it; it is not in the sitemap or `llms.txt`. To update it, download the PDF of the new release over the file and push.
+
 ## Structure
 
 | DE | EN | ZH |

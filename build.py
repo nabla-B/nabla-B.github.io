@@ -29,6 +29,7 @@ MAIL = "office@nabla-b.engineering"
 BANK_NAME = "Sparkasse Bochum"
 IBAN = "DE96 4305 0001 0001 6414 48"
 PAYPAL = "office@nabla-b.engineering"
+RATE_CARD = "/assets/nabla-b-rate-card.pdf"  # release PDF from nabla-B/onepager_rate-card; kept out of the index via robots.txt
 
 LANGS = {"de": "", "en": "en/", "zh": "zh/"}
 PAGES = ["index", "leistungen", "referenzen", "team", "kontakt", "impressum", "datenschutz", "visitenkarte"]
@@ -728,6 +729,9 @@ def content(lang):
              "zh":"位于 Herner Str. 299 园区（原 Constantin 煤矿）B29 楼，波鸿 Riemke 区。园区内可停车；公共交通：轻轨 U35，Zeche Constantin 站。"}[L],
       map_link="https://www.openstreetmap.org/search?query=Herner%20Str.%20299%2C%2044809%20Bochum",
       bank_h={"de":"Bankverbindung","en":"Bank details","zh":"银行账户"}[L],
+      rates_h={"de":"Preise","en":"Rates","zh":"价格"}[L],
+      rates_p={"de":"Tagessätze, Stundensätze nach Tätigkeit und Konditionen auf einer Seite.","en":"Day rates, hourly rates by activity and terms on one page.","zh":"日费率、按工作内容划分的小时费率及条款，一页概览。"}[L],
+      rates_link={"de":"Preisübersicht (PDF, Englisch) →","en":"Rate card (PDF) →","zh":"价格表（PDF，英文）→"}[L],
       bank_l={"de":"Bank","en":"Bank","zh":"银行"}[L],
       paypal_l="PayPal",
     )
@@ -1164,6 +1168,7 @@ def page_kontakt(lang,C):
 <div class="card"><h3>{P["addr_h"]}</h3><p>{P["addr"]}</p></div>
 <div class="card"><h3>{P["map_h"]}</h3><p>{esc(P["map_p"])}</p><p><a href="{P["map_link"]}" rel="noopener">OpenStreetMap →</a></p></div>
 <div class="card"><h3>{P["bank_h"]}</h3><p><strong>{P["bank_l"]}:</strong> {BANK_NAME}<br><strong>IBAN:</strong> {IBAN}<br><strong>{P["paypal_l"]}:</strong> <a href="mailto:{PAYPAL}">{PAYPAL}</a></p></div>
+<div class="card"><h3>{P["rates_h"]}</h3><p>{esc(P["rates_p"])}</p><p><a href="{RATE_CARD}" rel="nofollow noopener" hreflang="en" type="application/pdf">{esc(P["rates_link"])}</a></p></div>
 </div></div></section>
 """
 
@@ -1386,7 +1391,7 @@ def main():
     write(os.path.join(root,"assets","vcard","stephan-boekelmann.vcf"), vcard_stephan())
     write(os.path.join(root,"llms.txt"), llms_txt())
     write(os.path.join(root,"sitemap.xml"), sitemap())
-    write(os.path.join(root,"robots.txt"), f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    write(os.path.join(root,"robots.txt"), f"User-agent: *\nAllow: /\nDisallow: {RATE_CARD}\nSitemap: {BASE}/sitemap.xml\n")
     write(os.path.join(root,"404.html"), page404())
     write(os.path.join(root,".nojekyll"), "")
     print("built", len(LANGS)*(len(PAGES)+len(POSTS)), "pages")
